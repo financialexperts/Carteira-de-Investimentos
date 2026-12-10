@@ -17,10 +17,10 @@
   }
   var stored = null;
   try { stored = localStorage.getItem("tema"); } catch (err) { stored = null; }
+  // sem tema escolhido, fica o claro (o data-theme do <html>), mesmo com o
+  // sistema operacional no escuro
   if (stored === "dark" || stored === "light") {
     root.setAttribute("data-theme", stored);
-  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    root.setAttribute("data-theme", "dark");
   }
   syncThemeColor();
   document.getElementById("tema").addEventListener("click", function () {
