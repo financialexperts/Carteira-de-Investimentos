@@ -1,0 +1,17 @@
+/* ---------- Acessar outros sistemas ---------- */
+/* O botão da barra do topo que leva para a página com todos os sistemas
+   (https://financialexperts.github.io/). Este arquivo é uma cópia idêntica em
+   cada sistema: mudou aqui, copie para os outros. Vem depois do styles.css. */
+.outros{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;height:36px;padding:0 13px 0 11px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);box-shadow:var(--shadow-sm);font-family:var(--ff-body);font-size:13px;font-weight:600;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s}
+.outros svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--accent-ink);stroke-width:1.9;stroke-linejoin:round}
+.outros__curto{display:none}
+@media (hover:hover){.outros:hover{border-color:var(--accent-ink);background:var(--accent-soft)}}
+/* no celular e depois de entrar, o texto encurta; depois de entrar, em tela
+   estreita, fica só o ícone (a barra também tem o nome e o Sair) */
+@media (max-width:560px){.outros__longo{display:none}.outros__curto{display:inline}}
+.topbar:has(.userbox:not([hidden])) .outros__longo{display:none}
+.topbar:has(.userbox:not([hidden])) .outros__curto{display:inline}
+@media (max-width:1020px){
+  .topbar:has(.userbox:not([hidden])) .outros{width:36px;padding:0}
+  .topbar:has(.userbox:not([hidden])) .outros__curto{display:none}
+}
