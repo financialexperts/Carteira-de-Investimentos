@@ -8,11 +8,23 @@
 <meta name="description" content="Descubra seu perfil de investidor e monte sua carteira de investimentos.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F7FA" id="meta-theme-color">
+<!-- a prévia do link no WhatsApp e nas redes -->
+<meta property="og:title" content="Carteira de Investimentos">
+<meta property="og:description" content="Descubra seu perfil de investidor e monte sua carteira de investimentos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Financial Experts">
+<meta property="og:url" content="https://financialexperts.github.io/Carteira-de-Investimentos/">
+<meta property="og:image" content="https://financialexperts.github.io/Carteira-de-Investimentos/frontend/img/link-carteira.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="frontend/img/favicon.png">
+<link rel="apple-touch-icon" href="frontend/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="frontend/css/styles.css">
+<link rel="stylesheet" href="frontend/css/login.css">
 </head>
 <body>
 
@@ -67,9 +79,25 @@
     </div>
   </section>
   <section id="view-auth" class="panel auth" hidden>
-    <div class="auth__intro">
-      <h1>Comece a investir<br>do seu jeito.</h1>
-      <p>Entre com o Google ou com seu e-mail para descobrir seu perfil de investidor e montar sua carteira.</p>
+    <!-- a capa deste sistema: os textos e as imagens de frontend/img/login/
+         (o visual é o login.css, igual em todos os sistemas) -->
+    <div class="auth__intro capa">
+      <div class="capa__texto">
+        <p class="capa__tag">Carteira de Investimentos</p>
+        <h1>Uma carteira com a sua cara.</h1>
+        <p class="capa__sub">Descubra o seu perfil de investidor, monte a sua carteira e compare com a sugerida.</p>
+      </div>
+      <div class="capa__arte" aria-hidden="true">
+        <img class="capa__figura" src="frontend/img/login/carteira-figura.webp" alt="" width="240" height="240" loading="lazy" decoding="async">
+        <div class="capa__fone capa__fone--2"><div class="capa__tela">
+          <img class="capa__claro" src="frontend/img/login/carteira-2-claro.webp" alt="" width="340" height="560" loading="lazy" decoding="async">
+          <img class="capa__escuro" src="frontend/img/login/carteira-2-escuro.webp" alt="" width="340" height="560" loading="lazy" decoding="async">
+        </div></div>
+        <div class="capa__fone capa__fone--1"><div class="capa__tela">
+          <img class="capa__claro" src="frontend/img/login/carteira-1-claro.webp" alt="" width="340" height="660" loading="lazy" decoding="async">
+          <img class="capa__escuro" src="frontend/img/login/carteira-1-escuro.webp" alt="" width="340" height="660" loading="lazy" decoding="async">
+        </div></div>
+      </div>
     </div>
 
     <div class="card auth__card">
@@ -167,6 +195,8 @@
           <button class="btn btn--primary glass" type="submit" id="newpass-submit">Salvar nova senha</button>
         </div>
       </form>
+
+      <p class="auth__nota">A mesma conta vale em todos os sistemas da Financial Experts.</p>
     </div>
   </section>
 

@@ -83,6 +83,9 @@ index.html                      as telas: login, as duas etapas e a carteira
 frontend/
   css/styles.css                todo o visual, incluindo as cores das categorias
   img/                          logos e favicon
+  css/login.css                 a tela de entrar (a mesma em todos os sistemas)
+  img/login/                    as imagens da capa da tela de entrar
+  img/link-*.jpg                a imagem da prévia do link (WhatsApp)
   js/config.js                  URL e chave do Supabase
   js/supabaseClient.js          inicializa o cliente Supabase
   js/format.js                  formatação de dinheiro e leitura do que foi digitado
@@ -184,6 +187,10 @@ Trocar a `key` de uma categoria exige migrar o que já estiver salvo em `profile
 ## Login e senha
 
 O login é do Supabase Auth. As contas ficam em `auth.users`, num schema separado do `public`, e a senha é guardada como **hash bcrypt** — não dá para ler a senha de um aluno, nem pelo painel do Supabase. É de propósito.
+
+A tela de entrar tem dois lados. Num fica a **capa**, que é só deste sistema: o nome, um título, uma frase, dois celulares com telas de verdade e uma figura. No outro, o **cartão de entrar**, igual em todos os sistemas. O visual é o `frontend/css/login.css`, uma **cópia idêntica em todos**: o que mudar num, copie pros outros. Os textos ficam no `index.html` (`class="auth__intro capa"`), e as imagens, em `frontend/img/login/`: `carteira-…` (`-1` é o celular da frente, `-2` o de trás, cada um no claro e no escuro, e `-figura`). Os celulares são fotos das telas: se uma delas mudar muito, troque o arquivo por uma foto nova, com o mesmo nome e o mesmo tamanho.
+
+Se a consulta ao banco falhar ao entrar (sem internet, por exemplo), aparece "Não deu para abrir a sua carteira", com o botão de tentar de novo. A etapa 01 só abre para quem é aluno novo de verdade: assim ninguém responde tudo de novo por cima da carteira que já tem.
 
 Quando um aluno não consegue entrar, os caminhos são:
 

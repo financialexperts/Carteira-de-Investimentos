@@ -319,7 +319,7 @@ input{font:inherit}
 .alloccat__money{font-family:var(--ff-mono);font-size:12px;color:var(--ink-soft)}
 .alloccat__rows{display:grid;gap:8px;margin-top:12px}
 .alloccat__rows:empty{display:none}
-.allocrow{display:grid;grid-template-columns:minmax(0,1fr) 116px 34px;gap:10px;align-items:center}
+.allocrow{display:grid;grid-template-columns:minmax(0,1fr) 150px 34px;gap:10px;align-items:center}
 .allocrow .input{padding:0 11px}
 .allocrow .input input{padding:9px 0;font-size:14.5px}
 /* no toque, 16px: com menos, o iPhone amplia a tela sozinho ao tocar no campo */
@@ -444,7 +444,7 @@ input{font:inherit}
 /* Tabela, não gráfico: a diferença tem sinal e as partes não somam 100, então
    não existe fatia de "−30%". Os três números lado a lado é o que responde. O
    pontinho ao lado do nome repete a cor que a categoria tem nas outras abas. */
-.diffchart{margin-top:20px;--aumentar:#21867A;--diminuir:#B3322A}
+.diffchart{margin-top:20px;--aumentar:#1B6F65;--diminuir:#B3322A}
 [data-theme="dark"] .diffchart{--aumentar:#5FF5B7;--diminuir:#FF453A}
 .difftable__resumo{font-size:15.5px;line-height:1.5;color:var(--ink-soft)}
 .difftable__resumo strong{color:var(--ink);font-family:var(--ff-mono);font-size:17px}
@@ -520,8 +520,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
   /* sem o cabeçalho das colunas: "% da carteira" não cabe numa linha aqui, e
      o campo já se explica pelo texto de exemplo e pelo "%" ao lado */
   .alloc__cols{display:none}
-  /* a coluna da % encolhe antes do nome do investimento */
-  .allocrow{grid-template-columns:minmax(0,1fr) 84px 34px;gap:8px}
+  .allocrow{gap:8px}
   .alloctotal__value{font-size:20px}
 }
 
@@ -529,7 +528,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 40px;font
    ocupar a linha inteira, e embaixo dele ficam a % à esquerda e o botão de
    remover na direita, alinhado com a ponta do campo de nome. */
 @media (max-width:560px){
-  .allocrow{grid-template-columns:118px minmax(0,1fr) 34px;gap:8px}
+  .allocrow{grid-template-columns:minmax(0,180px) minmax(0,1fr) 34px;gap:8px}
   .allocrow__name{grid-column:1 / -1}
   .allocrow__val{grid-column:1}
   .allocrow__del{grid-column:3}
