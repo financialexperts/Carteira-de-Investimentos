@@ -6,9 +6,10 @@
 .outros svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--accent-ink);stroke-width:1.9;stroke-linejoin:round}
 .outros__curto{display:none}
 @media (hover:hover){.outros:hover{border-color:var(--accent-ink);background:var(--accent-soft)}}
-/* no celular e depois de entrar, o texto encurta; depois de entrar, em tela
+/* em tela menor e depois de entrar, o texto encurta; depois de entrar, em tela
    estreita, fica só o ícone (a barra também tem o nome e o Sair) */
-@media (max-width:560px){.outros__longo{display:none}.outros__curto{display:inline}}
+@media (max-width:900px){.outros__longo{display:none}.outros__curto{display:inline}}
+@media (max-width:345px){.outros{gap:6px;padding:0 9px 0 8px;font-size:12.5px}}
 .topbar:has(.userbox:not([hidden])) .outros__longo{display:none}
 .topbar:has(.userbox:not([hidden])) .outros__curto{display:inline}
 @media (max-width:1020px){
