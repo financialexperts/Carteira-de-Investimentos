@@ -16,3 +16,8 @@
   .topbar:has(.userbox:not([hidden])) .outros{width:36px;padding:0}
   .topbar:has(.userbox:not([hidden])) .outros__curto{display:none}
 }
+/* no tablet em pé, com 3 abas na barra, elas ficam sem o ícone para caberem
+   inteiras ao lado do botão */
+@media (min-width:721px) and (max-width:820px){
+  .topbar:has(.tabs__link:nth-child(3)):not(:has(.userbox:not([hidden]))) .tabs__link [data-icon]{display:none}
+}
