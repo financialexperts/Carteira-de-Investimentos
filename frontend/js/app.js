@@ -2,7 +2,7 @@
   "use strict";
 
   function showView(name) {
-    ["loading", "setup", "auth", "onboarding", "portfolio"].forEach(function (v) {
+    ["loading", "setup", "offline", "auth", "onboarding", "portfolio"].forEach(function (v) {
       var el = document.getElementById("view-" + v);
       if (el) el.hidden = v !== name;
     });
@@ -45,6 +45,16 @@
     return;
   }
 
+  // A biblioteca do login não carregou (sem internet, CDN fora do ar): avisa
+  // em vez de ficar carregando pra sempre.
+  if (window.DB.libMissing) {
+    document.getElementById("offline-title").textContent = "Não deu para carregar o login";
+    document.getElementById("offline-text").textContent = "Confira a sua conexão com a internet e tente de novo.";
+    document.getElementById("btn-retry").addEventListener("click", function () { window.location.reload(); });
+    showView("offline");
+    return;
+  }
+
   var db = window.DB.client;
 
   /* ============ roteamento por sessão ============ */
@@ -57,6 +67,21 @@
 
   // de quem é a tela que está aberta agora (null = ninguém logado)
   var usuarioNaTela = null;
+  // só a resposta da última consulta vale: ao abrir a página, o
+  // onAuthStateChange e o getSession pedem a mesma coisa
+  var consulta = 0;
+
+  // A consulta falhou (sem internet, servidor fora do ar). Não é aluna nova:
+  // abrir a etapa 01 aqui faria ela responder tudo de novo por cima da
+  // carteira que já existe.
+  function semConexao() {
+    usuarioNaTela = null;
+    showView("offline");
+  }
+  function tentarDeNovo() {
+    showView("loading");
+    window.App.refresh();
+  }
 
   function abrirRecuperacao() {
     emRecuperacao = true;
@@ -72,6 +97,7 @@
   function route(session) {
     if (emRecuperacao) return;
 
+    var vez = ++consulta;
     usuarioNaTela = session ? session.user.id : null;
 
     if (!session) {
@@ -85,10 +111,11 @@
     document.getElementById("userbox-email").textContent = metaName || session.user.email;
     document.getElementById("userbox").hidden = false;
 
-    db.from("profiles").select("*").eq("id", session.user.id).single().then(function (res) {
+    db.from("profiles").select("*").eq("id", session.user.id).maybeSingle().then(function (res) {
       // a consulta pode voltar depois do PASSWORD_RECOVERY ter aberto o
       // formulário de senha nova; nesse caso não é pra navegar pra lugar nenhum
-      if (emRecuperacao) return;
+      if (emRecuperacao || vez !== consulta) return;
+      if (res.error) { semConexao(); return; }
 
       var profile = res.data;
       if (!metaName && profile && profile.full_name) {
@@ -111,7 +138,7 @@
       }
       showView("portfolio");
       window.PortfolioView.show(session.user, profile, function (step) { showOnboarding(session, profile, step); });
-    });
+    }, function () { if (!emRecuperacao && vez === consulta) semConexao(); });
   }
 
   db.auth.onAuthStateChange(function (event, session) {
@@ -133,6 +160,12 @@
 
   document.getElementById("btn-logout").addEventListener("click", function () {
     db.auth.signOut();
+  });
+
+  document.getElementById("btn-retry").addEventListener("click", tentarDeNovo);
+  // a internet voltou: abre sozinho, sem precisar do botão
+  window.addEventListener("online", function () {
+    if (!document.getElementById("view-offline").hidden) tentarDeNovo();
   });
 
   window.App = {

@@ -6,12 +6,12 @@
   --surface-2:#F9F8FA;
   --ink:#272259;
   --ink-soft:#57537E;
-  --muted:#827F9F;
+  --muted:#656285;
   --line:#DCDCE4;
   --line-strong:#BEBDCD;
   --accent:#2FE39A;
   --accent-hover:#28C183;
-  --accent-ink:#21867A;
+  --accent-ink:#1B6F65;
   --accent-soft:#DFF7EC;
   --accent-contrast:#151238;
   --warm:#D97B2B;
@@ -322,6 +322,8 @@ input{font:inherit}
 .allocrow{display:grid;grid-template-columns:minmax(0,1fr) 116px 34px;gap:10px;align-items:center}
 .allocrow .input{padding:0 11px}
 .allocrow .input input{padding:9px 0;font-size:14.5px}
+/* no toque, 16px: com menos, o iPhone amplia a tela sozinho ao tocar no campo */
+@media (pointer:coarse){.allocrow .input input{font-size:16px}}
 /* "R$" à esquerda e o número encostado nele pela direita: a coluna toda fica
    alinhada pela vírgula, como numa planilha */
 .allocrow__val input{text-align:right;font-family:var(--ff-mono);font-weight:500}

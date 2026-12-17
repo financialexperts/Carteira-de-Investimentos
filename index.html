@@ -55,6 +55,17 @@
   </section>
 
   <!-- ============ LOGIN / CRIAR CONTA ============ -->
+  <!-- sem conexão: o app não conseguiu falar com o servidor -->
+  <section id="view-offline" class="panel" hidden>
+    <div class="card setup-card" role="alert">
+      <p class="card__kicker">Sem conexão</p>
+      <h2 class="card__title" id="offline-title">Não deu para abrir a sua carteira</h2>
+      <p class="card__sub" id="offline-text" style="margin-top:10px">Os seus dados continuam guardados na sua conta. Confira a internet e tente de novo.</p>
+      <div class="actions actions--1" style="margin-top:18px">
+        <button class="btn btn--primary glass" type="button" id="btn-retry">Tentar de novo</button>
+      </div>
+    </div>
+  </section>
   <section id="view-auth" class="panel auth" hidden>
     <div class="auth__intro">
       <h1>Comece a investir<br>do seu jeito.</h1>
@@ -327,7 +338,7 @@
   <button class="btn btn--primary glass btn--sm" id="cookie-ok" type="button">Entendi</button>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
 <!-- assetClasses vem antes: investorProfiles confere a tabela de sugestões
      contra as categorias dele assim que carrega -->
 <script src="backend/js/assetClasses.js"></script>
